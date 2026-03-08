@@ -1,0 +1,397 @@
+╔═════════════════════════════════════════════════════════════════╗
+║                    LUXWRIST - ALL COMMANDS                     ║
+║          Useful Commands for Setup and Development             ║
+╚═════════════════════════════════════════════════════════════════╝
+
+
+🚀 QUICK START COMMANDS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+# Install dependencies
+cd /workspace/backend && npm install && cd ..
+
+# Terminal 1: Start backend
+cd /workspace/backend && npm start
+
+# Terminal 2: Start frontend (Python)
+cd /workspace && python -m http.server 8000
+
+# Terminal 2: Start frontend (Node http-server)
+cd /workspace && http-server -p 8000
+
+# Open in browser
+http://localhost:8000
+
+
+🔧 BACKEND COMMANDS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+# Navigate to backend
+cd /workspace/backend
+
+# Install dependencies
+npm install
+
+# Start server (default port 3000)
+npm start
+
+# Start with custom port
+PORT=3001 npm start
+
+# Install specific package
+npm install package-name
+
+# Update dependencies
+npm update
+
+# Check for vulnerabilities
+npm audit
+
+# Fix vulnerabilities
+npm audit fix
+
+
+🐛 DEBUGGING COMMANDS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+# Test API endpoints
+curl http://localhost:3000/api/health
+
+# Get all products
+curl http://localhost:3000/api/products
+
+# Get single product
+curl http://localhost:3000/api/products/1
+
+# Test contact submission
+curl -X POST http://localhost:3000/api/contact \
+  -H "Content-Type: application/json" \
+  -d '{"name":"Test","email":"test@example.com","subject":"Test","message":"Test"}'
+
+# Test newsletter subscription
+curl -X POST http://localhost:3000/api/newsletter/subscribe \
+  -H "Content-Type: application/json" \
+  -d '{"email":"test@example.com"}'
+
+# Check if port is in use
+lsof -i :3000
+
+# Kill process on port 3000
+lsof -i :3000 | grep LISTEN | awk '{print $2}' | xargs kill -9
+
+
+🗄️ DATABASE COMMANDS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+# Open SQLite database
+sqlite3 /workspace/backend/database.db
+
+# In SQLite:
+# View all tables
+.tables
+
+# View products
+SELECT * FROM products;
+
+# Count products
+SELECT COUNT(*) FROM products;
+
+# View contact submissions
+SELECT * FROM contact_submissions;
+
+# View newsletter subscribers
+SELECT * FROM newsletter_subscribers;
+
+# Exit SQLite
+.quit
+
+# Backup database
+cp /workspace/backend/database.db /workspace/backend/database.db.backup
+
+# Restore from backup
+cp /workspace/backend/database.db.backup /workspace/backend/database.db
+
+# Delete database (will recreate on next server start)
+rm /workspace/backend/database.db
+
+
+📁 FILE MANAGEMENT COMMANDS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+# View project structure
+cd /workspace && find . -type f -name "*.html" -o -name "*.css" -o -name "*.js" | head -20
+
+# Count lines in files
+wc -l *.html *.css *.js
+
+# List all files with sizes
+ls -lah
+
+# Check directory size
+du -sh .
+
+# Check subdirectory sizes
+du -sh */
+
+# Show hidden files
+ls -la
+
+# Find specific file
+find . -name "database.db"
+
+# Show file contents
+cat index.html
+
+# Edit file (if vim installed)
+vim index.html
+
+
+📊 PROJECT INFO COMMANDS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+# Check Node version
+node --version
+
+# Check npm version
+npm --version
+
+# Check Python version
+python --version
+
+# Show current directory
+pwd
+
+# Show current user
+whoami
+
+# Show system info
+uname -a
+
+# Show disk usage
+df -h
+
+
+🚀 DOCKER COMMANDS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+# Build Docker image
+docker build -t luxwrist:latest .
+
+# Run Docker container
+docker run -p 3000:3000 -p 8000:8000 luxwrist:latest
+
+# Run with docker-compose
+docker-compose up -d
+
+# View running containers
+docker ps
+
+# View all containers
+docker ps -a
+
+# Stop container
+docker stop <container-id>
+
+# Remove container
+docker rm <container-id>
+
+# View logs
+docker logs <container-id>
+
+# Tail logs
+docker logs -f <container-id>
+
+# Stop all services
+docker-compose down
+
+
+📝 GIT COMMANDS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+# Check git status
+git status
+
+# Add all files
+git add .
+
+# Commit changes
+git commit -m "message"
+
+# View log
+git log --oneline
+
+# Create new branch
+git checkout -b feature-name
+
+# Push to remote
+git push origin main
+
+# Pull from remote
+git pull origin main
+
+# View diff
+git diff
+
+
+🧹 CLEANUP COMMANDS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+# Clear npm cache
+npm cache clean --force
+
+# Delete node_modules
+rm -rf /workspace/backend/node_modules
+
+# Delete database
+rm /workspace/backend/database.db
+
+# Delete lock file
+rm /workspace/backend/package-lock.json
+
+# Clear browser cache
+# In browser: F12 → Application → Clear site data
+
+# Clear localStorage
+# In browser console: localStorage.clear()
+
+
+📚 DOCUMENTATION VIEWING
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+# Read README
+cat README.md | less
+
+# Read Quick Start
+cat QUICK_START.txt
+
+# Read Launch Instructions
+cat LAUNCH_INSTRUCTIONS.md
+
+# Read Lab Report
+cat LAB_REPORT.md
+
+# Search in documentation
+grep -r "keyword" . --include="*.md"
+
+
+🌐 PORT MANAGEMENT
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+# Check port 3000
+lsof -i :3000
+
+# Check port 8000
+lsof -i :8000
+
+# Check port 5000
+lsof -i :5000
+
+# Kill process on port (macOS/Linux)
+kill -9 $(lsof -t -i:3000)
+
+# Kill process on port (Windows)
+netstat -ano | findstr :3000
+taskkill /PID <PID> /F
+
+# List all listening ports
+lsof -i -P -n | grep LISTEN
+
+
+🔐 SECURITY COMMANDS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+# Check npm vulnerabilities
+npm audit
+
+# Fix vulnerabilities
+npm audit fix
+
+# View environment variables
+env | grep -i luxwrist
+
+# Set environment variable (Linux/Mac)
+export NODE_ENV=production
+
+# Set environment variable (Windows)
+set NODE_ENV=production
+
+# View .env file
+cat .env
+
+# View backend .env
+cat backend/.env
+
+
+🎯 USEFUL ALIASES
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+# Add these to your shell config (.bashrc, .zshrc)
+
+alias lw-start="cd /workspace/backend && npm start"
+alias lw-serve="cd /workspace && python -m http.server 8000"
+alias lw-logs="sqlite3 /workspace/backend/database.db 'SELECT * FROM contact_submissions;'"
+alias lw-reset="rm /workspace/backend/database.db && echo 'Database reset'"
+alias lw-prod="NODE_ENV=production npm start"
+alias lw-dev="NODE_ENV=development npm start"
+
+
+⚡ QUICK REFERENCE
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Backend URL:      http://localhost:3000
+Frontend URL:     http://localhost:8000
+API Health:       curl http://localhost:3000/api/health
+Database File:    /workspace/backend/database.db
+Config Files:     /workspace/.env, /workspace/backend/.env
+Main Files:       index.html, styles.css, script.js
+Backend Main:     backend/server.js
+
+
+📞 TROUBLESHOOTING QUICK FIXES
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+# Port in use
+lsof -i :3000 | grep LISTEN | awk '{print $2}' | xargs kill -9
+
+# npm install fails
+rm -rf node_modules package-lock.json && npm install
+
+# Database errors
+rm backend/database.db && npm start
+
+# Clear cache
+npm cache clean --force
+
+# Reinstall everything
+cd backend && rm -rf node_modules && npm install && cd ..
+
+# Check Node version
+node --version
+
+# Update npm
+npm install -g npm@latest
+
+
+💡 TIPS & TRICKS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+• Always check logs in browser console (F12)
+• Use curl to test API endpoints
+• Monitor network tab for request errors
+• Check database with SQLite browser
+• Use source maps for debugging JavaScript
+• Enable Redux DevTools extension for state inspection
+• Test responsive design with device emulation (F12)
+• Use Chrome Lighthouse for performance audit
+• Check security with OWASP ZAP
+
+
+═══════════════════════════════════════════════════════════════════
+
+For detailed information, read:
+- README.md (full documentation)
+- QUICK_START.txt (5-minute setup)
+- LAUNCH_INSTRUCTIONS.md (detailed setup)
+- LAB_REPORT.md (technical details)
+
+═══════════════════════════════════════════════════════════════════
